@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #fff;
+}
+
+/* --- NAVBAR (Contenedor Flex) --- */
+.navbar {
+    display: flex;
+    align-items: center; 
+    padding: 10px 20px;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+}
+
+.logo {
+    background-color: #e60023;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #efefef;
+    padding: 10px 15px;
+    border-radius: 25px;
+    flex-grow: 1; /* Esto hace que el buscador crezca y ocupe el espacio */
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    margin-left: 10px;
+    font-size: 16px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    background-color: #0076d3;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+}
+
+/* --- CATEGORÍAS (Flexbox) --- */
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    flex-wrap: wrap; /* Si no caben, bajan a la siguiente línea */
+}
+
+.chip {
+    padding: 8px 16px;
+    background-color: #efefef;
+    border-radius: 20px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.chip.active {
+    background-color: #111;
+    color: white;
+}
+
+/* --- EL GRID --- */
+.grid-container {
+    display: flex;
+    flex-wrap: wrap;      /* Clave para que las imágenes se acomoden */
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+}
+
+.pin {
+    flex-basis: 230px;    /* Ancho base para cada imagen */
+    flex-grow: 1;         /* Que crezcan para llenar huecos */
+    max-width: 250px;     /* Que no crezcan demasiado */
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #f0f0f0;
+}
+
+.pin img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.pin img:hover {
+    transform: scale(1.05); /* Pequeño zoom al pasar el mouse */
+    cursor: zoom-in;
+}
